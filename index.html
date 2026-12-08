@@ -1211,6 +1211,18 @@ function handleSearch(query) {
     }, 50);
   }
 }
+</script><script>
+var pages = {
+  'Acute Coronary Syndrome': 'topics/acs.html'
+};
+document.addEventListener('click', function (e) {
+  var el = e.target;
+  while (el && el !== document.body) {
+    var name = el.textContent.replace(/^[^A-Za-z]+/, '').trim();
+    if (pages[name]) { location.href = pages[name]; return; }
+    el = el.parentElement;
+  }
+}, true);
 </script>
 </body>
 </html>
